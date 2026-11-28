@@ -22,3 +22,4 @@
 .cgvcheck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
 .cgvcheck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}
 .cgvcheck a{color:var(--accent)}
+.cgvcheck.cgvalerte{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px;padding:4px}
