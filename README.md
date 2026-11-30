@@ -22,6 +22,7 @@ Simulateur de l'impact des programmes économiques de la présidentielle 2027 su
 | La question posée dès l'accueil (revenu pour le simulateur, année de naissance pour la retraite) | `index.html` (blocs `qstart` et `rqstart`, avec leur petit script en bas de page) |
 | Le résumé des programmes lisible par Google (page « Les programmes 2027 ») : à mettre à jour quand un programme change | `programmes.html` (texte, tableau retraite et questions ; les questions sont recopiées dans le bloc `application/ld+json` en haut) |
 | Les fiches par parti (`programme-rn.html`, `programme-lfi.html`…) : même contenu que leur section de `programmes.html`, à mettre à jour ensemble | `programme-<parti>.html` |
+| La page « SMIC 2027 » (hausses du SMIC et des salaires nets, écart au SMIC net de `js/fiscalite.js`) : à mettre à jour quand une mesure salariale change dans `js/programmes.js` | `smic-2027.html` (tableau, détail et questions recopiées dans le bloc `application/ld+json`) |
 | Le tableau des âges et les questions fréquentes sous le test retraite | `retraite.html` (section `#ages` et bloc `application/ld+json`) |
 | Ce que les moteurs de recherche et les assistants IA peuvent lire | `robots.txt`, `sitemap.xml` (date `lastmod` à changer quand une page change) |
 | Les codes de déblocage acceptés | `codes.js` (empreintes produites par l'outil privé) |

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Page de lecture (indexable), 30/11/2026. Chiffres repris de js/programmes.js (SMIC net 2026 : js/fiscalite.js). Neutralité stricte : même ordre que le simulateur, aucune consigne de vote. A mettre à jour avec js/programmes.js. -->
+<title>SMIC 2027 : ce que proposent les programmes de la présidentielle</title>
+<link rel="canonical" href="https://vote.wagramconseil.fr/smic-2027.html">
+<meta name="description" content="SMIC à 1 700 € net (LFI), 1 690 € net (PS), 2 000 € brut (Écologistes), baisses de cotisations (Renaissance, Lisnard) : ce que chaque programme 2027 change pour un salarié au SMIC.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ce que coûte mon vote">
+<meta property="og:title" content="SMIC 2027 : ce que proposent les programmes">
+<meta property="og:description" content="SMIC à 1 700 € net (LFI), 1 690 € net (PS), 2 000 € brut (Écologistes), baisses de cotisations (Renaissance, Lisnard) : ce que chaque programme 2027 change pour un salarié au SMIC.">
+<meta property="og:image" content="https://vote.wagramconseil.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vote.wagramconseil.fr/smic-2027.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Layout : une colonne de lecture — sommaire, une fiche par parti, tableau retraite, questions. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:800}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:64ch;margin-top:12px}
+.topnav{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
+.topnav a{color:var(--muted);font-weight:600;text-decoration:none}
+.toc{font-size:15px;line-height:1.9}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.party{border-top:5px solid var(--pc);display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ms li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ms .n{flex-basis:100%;color:var(--muted);font-size:14.5px}
+.tag{font:600 11.5px var(--f-num);text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.t1{color:var(--gain)} .t0{color:var(--loss)} .t05{color:var(--warn)}
+.kv{font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--f-body);padding:13px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 12px var(--f-num);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+@media (max-width:560px){.card{padding:18px}}
+.ms .tag{white-space:nowrap}
+@media (max-width:560px){table{font-size:14px} th,td{padding:8px 5px} th:nth-child(2),td:nth-child(2){display:none} td .tag{white-space:normal;display:inline-block}}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SMIC 2027 : ce que proposent les programmes de la présidentielle",
+  "description": "SMIC à 1 700 € net (LFI), 1 690 € net (PS), 2 000 € brut (Écologistes), baisses de cotisations (Renaissance, Lisnard) : ce que chaque programme 2027 change pour un salarié au SMIC.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "url": "https://vote.wagramconseil.fr/smic-2027.html",
+  "image": "https://vote.wagramconseil.fr/og.png",
+  "author": {
+   "@type": "Organization",
+   "name": "WG Conseil",
+   "url": "https://wagramconseil.fr/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "WG Conseil",
+   "url": "https://wagramconseil.fr/"
+  },
+  "isPartOf": {
+   "@type": "WebSite",
+   "name": "Ce que coûte mon vote",
+   "url": "https://vote.wagramconseil.fr/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quel programme 2027 augmente le SMIC ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Trois programmes relèvent directement le SMIC : LFI à 1 700 € net, le PS à 1 690 € net (avec une CSG réduite sur les bas salaires) et les Écologistes à 2 000 € brut, soit environ 1 584 € net. Renaissance et David Lisnard passent par une baisse des cotisations salariales. Le RN propose une hausse de 10 % des salaires exonérée de cotisations, laissée au choix de l'employeur."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Combien vaut le SMIC net en 2026 ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Le simulateur retient un SMIC net mensuel à temps plein de 1 478 € en 2026. Les écarts de cette page sont calculés à partir de ce montant."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Combien gagnerait un salarié au SMIC selon chaque programme ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Par rapport à un SMIC net de 1 478 € par mois : environ +222 € avec LFI, +212 € avec le PS, +106 € avec les Écologistes, si les promesses sont appliquées en entier. Pour les baisses de cotisations, le gain dépend de règles non publiées : notre hypothèse donne environ +168 € avec Renaissance et jusqu'à +296 € avec Lisnard (objectif pour 2032). Le test gratuit calcule l'effet sur votre propre salaire, avec la crédibilité de chaque mesure."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ces hausses du SMIC sont-elles crédibles ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Le SMIC se relève par décret : c'est faisable, mais une hausse rapide pèse sur le coût du travail, surtout dans les petites entreprises. Le simulateur compte donc ces hausses pour moitié. Il ne donne aucune consigne de vote."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Ce que coûte mon vote",
+    "item": "https://vote.wagramconseil.fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SMIC 2027 : les programmes",
+    "item": "https://vote.wagramconseil.fr/smic-2027.html"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← Ce que coûte mon vote</a><a href="programmes.html">Les programmes</a></nav>
+  <header>
+    <span class="eyebrow">Présidentielle 2027 · programmes vérifiés le 23 novembre 2026</span>
+    <h1 style="margin-top:10px">SMIC 2027 : ce que proposent les programmes</h1>
+    <p class="lede">Hausse du SMIC, baisse des cotisations, prime d'activité, heures supplémentaires : ce que chacun des huit principaux programmes changerait pour un salarié à temps plein payé au SMIC, avec notre avis sur la crédibilité de chaque mesure. Le site ne donne aucune consigne de vote.</p>
+  </header>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Pour un salarié au SMIC</h2>
+    <p class="kv">Base de calcul : SMIC net de <b>1 478 € par mois</b> à temps plein (2026). Écart par mois si la promesse est appliquée en entier, avant tout autre effet (impôts, aides).</p>
+    <div class="tbl"><table>
+    <thead><tr><th>Programme</th><th>Mesure</th><th>Écart par mois</th><th>Crédibilité</th></tr></thead>
+    <tr><td><a href="programme-rn.html"><b>RN</b></a></td><td>Hausse de 10 % des salaires jusqu&#x27;à 3 SMIC, exonérée de cotisations</td><td><b>+148 € si l&#x27;employeur l&#x27;accorde</b></td><td><span class="tag t0">Non retenue</span></td></tr>
+    <tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td>SMIC à 1 700 € net</td><td><b>+222 €</b></td><td><span class="tag t05">À moitié</span></td></tr>
+    <tr><td><a href="programme-ps.html"><b>PS</b></a></td><td>SMIC à 1 690 € net, avec une CSG progressive jusqu&#x27;à 2 700 € net</td><td><b>+212 €</b></td><td><span class="tag t05">À moitié</span></td></tr>
+    <tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td>+250 € net par mois au salaire médian, par une baisse des cotisations</td><td><b>environ +168 € (hypothèse)</b></td><td><span class="tag t05">À moitié</span></td></tr>
+    <tr><td><a href="programme-lr.html"><b>LR</b></a></td><td>Pas de hausse du SMIC annoncée. Prime d&#x27;activité fusionnée dans un revenu d&#x27;insertion (RIA)</td><td><b>perte de la prime d&#x27;activité, si tu la touches</b></td><td><span class="tag t1">Tenable</span></td></tr>
+    <tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td>SMIC à 2 000 € brut, soit environ 1 584 € net</td><td><b>+106 €</b></td><td><span class="tag t05">À moitié</span></td></tr>
+    <tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td>Jusqu&#x27;à +400 € net par mois par la baisse des cotisations</td><td><b>jusqu&#x27;à +296 € (hypothèse, en 2032)</b></td><td><span class="tag t05">Objectif « jusqu&#x27;à »</span></td></tr>
+    <tr><td><a href="programme-philippe.html"><b>Horizons (Philippe)</b></a></td><td>Pas de hausse du SMIC annoncée. Heures au-delà de 35 h sans impôt ni cotisations salariales</td><td><b>plus de 1 000 € par an pour 2 h de plus par semaine, selon le programme</b></td><td><span class="tag t0">Non retenue</span></td></tr>
+  </table></div></section>
+  <div class="card cta"><p><b>Et pour votre salaire à vous ?</b> Le test gratuit calcule en 2 minutes ce que chaque programme vous ferait gagner ou perdre, impôts et aides compris.</p><a class="btn" href="simulateur.html" id="cta-test">Faire le test</a></div>
+  <section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Le détail, programme par programme</h2>
+    <ul class="ms">
+      <li><span class="tag t0">Non retenue</span><b>RN : Hausse de 10 % des salaires jusqu&#x27;à 3 SMIC, exonérée de cotisations</b> <span class="n">Facultative pour l&#x27;employeur : rien n&#x27;est garanti.</span></li>
+      <li><span class="tag t05">À moitié</span><b>LFI : SMIC à 1 700 € net</b> <span class="n">Faisable par décret, mais +15 % d&#x27;un coup pèse sur l&#x27;emploi dans les petites entreprises.</span></li>
+      <li><span class="tag t05">À moitié</span><b>PS : SMIC à 1 690 € net, avec une CSG progressive jusqu&#x27;à 2 700 € net</b> <span class="n">Hausse du SMIC faisable par décret mais rapide. La CSG réduite (environ 130 € par mois au SMIC selon le PS) est jugée tenable.</span></li>
+      <li><span class="tag t05">À moitié</span><b>Renaissance : +250 € net par mois au salaire médian, par une baisse des cotisations</b> <span class="n">Coûteux, à financer par 150 Md€ d&#x27;économies non détaillées. Hypothèse du simulateur : gain proportionnel au salaire jusqu&#x27;à 2 200 € net.</span></li>
+      <li><span class="tag t1">Tenable</span><b>LR : Pas de hausse du SMIC annoncée. Prime d&#x27;activité fusionnée dans un revenu d&#x27;insertion (RIA)</b> <span class="n">Le RIA est réservé aux adultes sans revenu ; aides plafonnées à 70 % du SMIC. Un jour de carence non remboursable s&#x27;ajoute pour les salariés du privé.</span></li>
+      <li><span class="tag t05">À moitié</span><b>Écologistes : SMIC à 2 000 € brut, soit environ 1 584 € net</b> <span class="n">Faisable par décret, mais hausse rapide du coût du travail.</span></li>
+      <li><span class="tag t05">Objectif « jusqu&#x27;à »</span><b>Lisnard (Nouvelle Énergie) : Jusqu&#x27;à +400 € net par mois par la baisse des cotisations</b> <span class="n">Objectif affiché pour 2032, financé par 200 Md€ d&#x27;économies non détaillées. Hypothèse : gain plafonné à 20 % du salaire net. Compté pour un quart.</span></li>
+      <li><span class="tag t0">Non retenue</span><b>Horizons (Philippe) : Pas de hausse du SMIC annoncée. Heures au-delà de 35 h sans impôt ni cotisations salariales</b> <span class="n">Il faut un accord d&#x27;entreprise pour allonger le temps de travail : rien n&#x27;est garanti.</span></li>
+    </ul>
+    <p class="kv" style="color:var(--muted)">Une mesure <b class="t1">tenable</b> est légale et finançable ; <b class="t05">à moitié</b>, elle est faisable mais coûteuse ou incertaine, et le test la compte pour moitié ; <b class="t0">non retenue</b>, elle n'est pas garantie ou pas applicable, et le test ne la compte pas.</p>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px"><h2>Questions fréquentes</h2><div class="faq">
+    <details><summary>Quel programme 2027 augmente le SMIC ?</summary><p>Trois programmes relèvent directement le SMIC : LFI à 1 700 € net, le PS à 1 690 € net (avec une CSG réduite sur les bas salaires) et les Écologistes à 2 000 € brut, soit environ 1 584 € net. Renaissance et David Lisnard passent par une baisse des cotisations salariales. Le RN propose une hausse de 10 % des salaires exonérée de cotisations, laissée au choix de l&#x27;employeur.</p></details>
+    <details><summary>Combien vaut le SMIC net en 2026 ?</summary><p>Le simulateur retient un SMIC net mensuel à temps plein de 1 478 € en 2026. Les écarts de cette page sont calculés à partir de ce montant.</p></details>
+    <details><summary>Combien gagnerait un salarié au SMIC selon chaque programme ?</summary><p>Par rapport à un SMIC net de 1 478 € par mois : environ +222 € avec LFI, +212 € avec le PS, +106 € avec les Écologistes, si les promesses sont appliquées en entier. Pour les baisses de cotisations, le gain dépend de règles non publiées : notre hypothèse donne environ +168 € avec Renaissance et jusqu&#x27;à +296 € avec Lisnard (objectif pour 2032). Le test gratuit calcule l&#x27;effet sur votre propre salaire, avec la crédibilité de chaque mesure.</p></details>
+    <details><summary>Ces hausses du SMIC sont-elles crédibles ?</summary><p>Le SMIC se relève par décret : c&#x27;est faisable, mais une hausse rapide pèse sur le coût du travail, surtout dans les petites entreprises. Le simulateur compte donc ces hausses pour moitié. Il ne donne aucune consigne de vote.</p></details>
+  </div></section>
+  <p style="font-size:14px;color:var(--muted)">Sources : programmes et documents publiés par les partis, détaillés sur les fiches <a href="programme-rn.html">RN</a> · <a href="programme-lfi.html">LFI</a> · <a href="programme-ps.html">PS</a> · <a href="programme-renaissance.html">Renaissance</a> · <a href="programme-lr.html">LR</a> · <a href="programme-ecologistes.html">Écologistes</a> · <a href="programme-lisnard.html">Lisnard</a> · <a href="programme-philippe.html">Philippe</a>. Autres sujets : <a href="programmes.html">tous les programmes</a>, <a href="retraite.html" id="cta-retraite">test retraite</a>, <a href="presidentielle-2027-dates.html">dates de l'élection</a>. Une erreur ? <a class="js-mail" href="mailto:matthieu@wagramconseil.fr">matthieu@wagramconseil.fr</a></p>
+  <footer><p>© 2026 WG Conseil · <a href="index.html">Ce que coûte mon vote</a> · simulation indicative et non partisane · <a href="legal.html">Mentions légales, CGV, confidentialité</a></p></footer>
+</div>
+<script src="reglages.js"></script>
+<script src="stats.js"></script>
+<script>
+var a=document.getElementById('cta-test'); a.addEventListener('click',function(){if(window.track) track('smic-clic-test');});
+var r=document.getElementById('cta-retraite'); r.addEventListener('click',function(){if(window.track) track('smic-clic-retraite');});
+</script>
+</body>
+</html>
