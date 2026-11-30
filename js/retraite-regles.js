@@ -42,7 +42,7 @@ const RE_PARTIS = [
   regle:y=>({legal:60, D:160, auto:67, cl:()=>null, dec:.0125, decMax:.25}),
   regleRetenue:y=>{const c=REGLE_ACTUELLE(y); return {legal:62, D:172, auto:67, cl:c.cl, clD:172, dec:.0125, decMax:.25};},
   mesures:[["Pension d'une carrière complète au niveau du SMIC","Coût très élevé, non retenue."]]},
- {k:"ps", t:.5, src:"Programme du PS (Olivier Faure)",
+ {k:"ps", t:.5, src:"Projet du PS (candidat commun : Raphaël Glucksmann, programme complet non publié)",
   resume:"Abrogation de la réforme de 2023 et retour à 62 ans, avec 43 annuités. Pénibilité élargie.",
   tnote:"Coût de l'ordre de 10 Md€ par an à terme (Cour des comptes, 2025), financement à préciser. Comptée comme incertaine.",
   regle:y=>{const c=REGLE_ACTUELLE(y); return {legal:62, D:172, auto:67, cl:c.cl, clD:172, dec:.0125, decMax:.25};},

@@ -16,7 +16,7 @@
    Les variables partagées (revenus, impôt actuel, patrimoine…) sont calculées une fois dans contexte(). */
 /* Date de la dernière vérification des programmes, affichée sur chaque fiche : à changer à chaque mise à jour d'un programme.
    Penser aussi au résumé texte de programmes.html (lu par Google) et au tableau des âges de retraite.html. */
-const MAJ_PROGRAMMES="23 novembre 2026";
+const MAJ_PROGRAMMES="30 novembre 2026";
 const L=(m,v,k,n)=>({m,v,k,n});
 /* 60,5 → « 60 ans et 6 mois » */
 const ans=a=>{const y=Math.floor(a),m=Math.round((a-y)*12);return y+" ans"+(m?" et "+m+" mois":"");};
@@ -90,7 +90,7 @@ const PARTIES=[
 
  /* PS */
  {k:"ps",name:"Parti socialiste",short:"PS",c:"--ps",
-  fin:{md:null,txt:"Chiffrage global non publié par le PS à ce jour. Ses hausses d'impôts (fin de la flat tax, grandes successions) sont comptées plus haut si elles te touchent."},
+  fin:{md:null,txt:"Chiffrage global non publié par le PS à ce jour. Ses hausses d'impôts (fin de la flat tax, grandes successions) sont comptées plus haut si elles te touchent. Candidat commun du PS, de Place publique et de la Gauche républicaine et socialiste : Raphaël Glucksmann (primaire du 11 octobre 2026). Son programme complet n'est pas encore publié : les mesures ci-dessus restent celles du projet du PS. Premier volet publié le 9 novembre 2026 : 200 Md€ d'investissements publics sur le quinquennat (environ 40 Md€ par an, surtout climat et énergie), financés en partie par une contribution exceptionnelle de 50 Md€ sur les plus hauts patrimoines, une seule année."},
   depart:(s,cur)=>Math.min(cur,Math.min(67,Math.max(62,s+43))),
   divBareme:true,
   mesures(x){ const {a,me,couple,cj,cjw,sit,pa,R,parts,ir,persons,cap,P,H,ifiNow,capHyp,div,capD,divHyp,capNow,capNew,capTxt}=x;
