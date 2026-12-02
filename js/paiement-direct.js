@@ -11,7 +11,7 @@
   var msg=document.createElement("p"); msg.className="codemsg"; msg.setAttribute("role","status"); msg.style.margin="0";
   pay.parentNode.insertBefore(msg,pay.nextSibling);
   var alt=document.createElement("p"); alt.className="qhelp"; alt.style.margin="0";
-  alt.innerHTML='Tu paies sur la page sécurisée de Mollie, ton accès s\'active dès ton retour ici. Ton code personnel t\'est ensuite envoyé par mail. <a href="acheter.html">Je préfère laisser mon mail avant de payer</a>';
+  alt.innerHTML='Tu paies sur une page de paiement sécurisée, ton accès s\'active dès ton retour ici. Ton code personnel t\'est ensuite envoyé par mail. <a href="acheter.html">Je préfère laisser mon mail avant de payer</a>';
   pay.parentNode.insertBefore(alt,msg.nextSibling);
   pay.addEventListener("click",function(e){
     pay.href=PAYMENT_URL;
