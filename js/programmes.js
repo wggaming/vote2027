@@ -176,7 +176,7 @@ const PARTIES=[
     {const nr=(sit==="retr"&&me>2200?me:0)+(couple&&a.sitc==="retr"&&cj>2200?cj:0); if(nr>0) ne.push(L("Pensions au-dessus de 2 200 € non revalorisées",-nr*.015*12,1,"Piste donnée par David Lisnard le 27 octobre 2026 (CNews, Europe 1). Hypothèse : inflation de 1,5 % par an, perte de la première année."));}
     if(sit==="fonct"&&unlocked&&a.teach&&a.teach!=="non") ne.push(L("Enseignants : +20 % de salaire en 5 ans",me*.20*.8*12,.5,"Montant au bout de 5 ans, sur le traitement indiciaire, en contrepartie d'une réorganisation."));
     ne.push(L("200 Md€ d'économies publiques d'ici 2032",0,1,"Effet sur les services publics et les prestations non chiffré."));
-    return {lines:ne,retraite:"Âge légal porté à 65 ans (programme de Nouvelle Énergie), socle minimal par répartition, environ 40 % des retraites en capitalisation.",
+    return {lines:ne,retraite:"Âge légal porté à 65 ans (programme de Nouvelle Énergie), socle minimal par répartition, environ 40 % des retraites en capitalisation (3 points de cotisation sur 27 à 28, précisé le 22 novembre 2026).",
       herit:H>0?{now:droits(H,100000),then:0,hyp:"Suppression des droits de succession en ligne directe (tribune d'avril 2026)."}:null};
   }},
 

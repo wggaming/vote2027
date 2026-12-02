@@ -64,7 +64,7 @@ const RE_PARTIS = [
   mesures:[]},
  {k:"ne", t:1, src:"Programme de David Lisnard",
   resume:"Âge légal de 65 ans comme norme, socle de pension minimale à 65 ans, agence de retraite unique, part de capitalisation.",
-  tnote:"Programme de Nouvelle Énergie : « la norme de l'âge légal de 65 ans est un impératif national urgent ». Rythme de passage non publié. Hypothèse : +3 mois par génération à partir de la génération 1969.",
+  tnote:"Programme de Nouvelle Énergie : « la norme de l'âge légal de 65 ans est un impératif national urgent ». Capitalisation : 3 points de cotisation sur 27 à 28 (22 novembre 2026). Réforme détaillée annoncée pour décembre 2026 ou janvier 2027 ; rythme de passage non publié. Hypothèse : +3 mois par génération à partir de la génération 1969.",
   regle:y=>{const c=REGLE_ACTUELLE(y); return {legal:monte(c.legal,65,.25,y,1969), D:c.D, auto:67, cl:c.cl, clD:c.D, dec:.0125, decMax:.25};},
   mesures:[["Pensions au-dessus de 2 200 € non revalorisées","Piste donnée par David Lisnard le 27 octobre 2026 (CNews, Europe 1). Environ 1,5 % de pouvoir d'achat perdu par an sur les pensions concernées.", "nonReval"]]},
  {k:"hor", t:1, src:"Programme d'Édouard Philippe publié le 18 novembre 2026",
