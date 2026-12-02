@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Page de lecture (indexable), 03/12/2026. Chiffres GÉNÉRÉS par le moteur js/retraite-regles.js (même calcul que retraite.html) : à régénérer quand une règle change. Neutralité stricte : ordre fixe des programmes, aucune consigne de vote. -->
+<title>Retraite 2027 : à quel âge partir selon ta situation et chaque programme</title>
+<link rel="canonical" href="https://vote.wagramconseil.fr/retraite-profils-2027.html">
+<meta name="description" content="Né en 1970, 1980 ou 1990 ? L&#x27;âge de départ au taux plein et la pension pour 7 profils types, selon les 8 programmes de la présidentielle 2027. Neutre, sans consigne de vote.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ce que coûte mon vote">
+<meta property="og:title" content="Retraite 2027 : à quel âge partir selon ta situation et chaque programme">
+<meta property="og:description" content="Né en 1970, 1980 ou 1990 ? L&#x27;âge de départ au taux plein et la pension pour 7 profils types, selon les 8 programmes de la présidentielle 2027. Neutre, sans consigne de vote.">
+<meta property="og:image" content="https://vote.wagramconseil.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vote.wagramconseil.fr/retraite-profils-2027.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Layout : une colonne de lecture — sommaire, une fiche par parti, tableau retraite, questions. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:800}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:64ch;margin-top:12px}
+.topnav{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
+.topnav a{color:var(--muted);font-weight:600;text-decoration:none}
+.toc{font-size:15px;line-height:1.9}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.party{border-top:5px solid var(--pc);display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ms li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ms .n{flex-basis:100%;color:var(--muted);font-size:14.5px}
+.tag{font:600 11.5px var(--f-num);text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.t1{color:var(--gain)} .t0{color:var(--loss)} .t05{color:var(--warn)}
+.kv{font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--f-body);padding:13px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 12px var(--f-num);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+@media (max-width:560px){.card{padding:18px}}
+.ms .tag{white-space:nowrap}
+@media (max-width:560px){table{font-size:14px} th,td{padding:8px 5px} th:nth-child(4),td:nth-child(4){display:none}}
+.n{color:var(--muted);font-size:13.5px;display:block}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Retraite 2027 : à quel âge partir selon ta situation et chaque programme",
+  "description": "Né en 1970, 1980 ou 1990 ? L'âge de départ au taux plein et la pension pour 7 profils types, selon les 8 programmes de la présidentielle 2027. Neutre, sans consigne de vote.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://vote.wagramconseil.fr/retraite-profils-2027.html",
+  "image": "https://vote.wagramconseil.fr/og.png",
+  "author": {
+   "@type": "Organization",
+   "name": "WG Conseil",
+   "url": "https://wagramconseil.fr/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "WG Conseil",
+   "url": "https://wagramconseil.fr/"
+  },
+  "isPartOf": {
+   "@type": "WebSite",
+   "name": "Ce que coûte mon vote",
+   "url": "https://vote.wagramconseil.fr/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1968 et qu'on a commencé à travailler à 20 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans selon les programmes, contre 63 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1970 et qu'on a commencé à travailler à 20 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans et 6 mois selon les programmes, contre 63 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1975 et qu'on a commencé à travailler à 22 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 66 ans et 9 mois selon les programmes, contre 65 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1980 et qu'on a commencé à travailler à 22 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 67 ans selon les programmes, contre 65 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1985 et qu'on a commencé à travailler à 23 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1990 et qu'on a commencé à travailler à 23 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "À quel âge partir à la retraite si on est né en 1995 et qu'on a commencé à travailler à 25 ans ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 67 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Ce que coûte mon vote",
+    "item": "https://vote.wagramconseil.fr/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Retraite : profils types",
+    "item": "https://vote.wagramconseil.fr/retraite-profils-2027.html"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← Ce que coûte mon vote</a><a href="retraite.html">Le test retraite</a></nav>
+  <header>
+    <span class="eyebrow">Présidentielle 2027 · programmes vérifiés le 23 novembre 2026</span>
+    <h1 style="margin-top:10px">Retraite 2027 : à quel âge partir selon ta situation</h1>
+    <p class="lede">L'âge de départ au taux plein et la pension pour sept profils types, avec les règles actuelles et selon chacun des huit principaux programmes de la présidentielle 2027. Le but : t'aider à voir ce qui change pour une situation proche de la tienne, sans consigne de vote.</p>
+  </header>
+  <section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>En bref</h2><ul><li>Né(e) en 1968, premier emploi à 20 ans : 60 ans et 6 mois à 63 ans (aujourd'hui 63 ans)</li><li>Né(e) en 1970, premier emploi à 20 ans : 60 ans et 6 mois à 63 ans et 6 mois (aujourd'hui 63 ans)</li><li>Né(e) en 1975, premier emploi à 22 ans : 63 ans et 6 mois à 66 ans et 9 mois (aujourd'hui 65 ans)</li><li>Né(e) en 1980, premier emploi à 22 ans : 63 ans et 6 mois à 67 ans (aujourd'hui 65 ans)</li><li>Né(e) en 1985, premier emploi à 23 ans : 65 ans à 67 ans (aujourd'hui 66 ans)</li><li>Né(e) en 1990, premier emploi à 23 ans : 65 ans à 67 ans (aujourd'hui 66 ans)</li><li>Né(e) en 1995, premier emploi à 25 ans : 65 ans à 67 ans (aujourd'hui 67 ans)</li></ul>
+    <p class="kv" style="color:var(--muted)">Hypothèses communes : salarié du privé, 2 000 € net par mois, salaire moyen de carrière égal à 85 % du salaire actuel, carrière complète sans interruption ni trimestres pour enfants, réformes appliquées aux départs à partir de 2028. Pensions nettes en euros d'aujourd'hui.</p></section>
+  <div class="card cta"><p><b>Ta situation est différente ?</b> Le test gratuit calcule ton âge de départ et ta pension pour chaque programme en 2 minutes, et te donne une image à partager.</p><a class="btn" href="retraite.html" id="cta-test">Faire le test retraite</a></div>
+  <section class="card" id="ne-1968" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1968, premier emploi à 20 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans selon les programmes, contre 63 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>63 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>60 ans et 6 mois</b></td><td>2 ans et 6 mois plus tôt</td><td>1 340 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>63 ans</b> <span class="n">(promesse : 60 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1970" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1970, premier emploi à 20 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans et 6 mois selon les programmes, contre 63 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>63 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>60 ans et 6 mois</b></td><td>2 ans et 6 mois plus tôt</td><td>1 340 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>63 ans</b> <span class="n">(promesse : 60 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>63 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>63 ans et 6 mois</b></td><td>6 mois plus tard</td><td>1 370 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1975" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1975, premier emploi à 22 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 66 ans et 9 mois selon les programmes, contre 65 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>65 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>63 ans et 6 mois</b></td><td>1 an et 6 mois plus tôt</td><td>1 350 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>65 ans</b> <span class="n">(promesse : 62 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>66 ans et 9 mois</b></td><td>1 an et 9 mois plus tard</td><td>1 380 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1980" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1980, premier emploi à 22 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 67 ans selon les programmes, contre 65 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>65 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>63 ans et 6 mois</b></td><td>1 an et 6 mois plus tôt</td><td>1 350 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>65 ans</b> <span class="n">(promesse : 62 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>65 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>67 ans</b></td><td>2 ans plus tard</td><td>1 380 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1985" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1985, premier emploi à 23 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>66 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>65 ans</b></td><td>1 an plus tôt</td><td>1 350 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>66 ans</b> <span class="n">(promesse : 63 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>65 ans</b></td><td>1 an plus tôt</td><td>1 330 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>67 ans</b></td><td>1 an plus tard</td><td>1 350 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1990" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1990, premier emploi à 23 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>66 ans</b></td><td>—</td><td>1 360 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>65 ans</b></td><td>1 an plus tôt</td><td>1 350 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>66 ans</b> <span class="n">(promesse : 63 ans ; version retenue)</span></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>65 ans</b></td><td>1 an plus tôt</td><td>1 330 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>66 ans</b></td><td>même âge</td><td>1 360 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>67 ans</b></td><td>1 an plus tard</td><td>1 350 €</td></tr>
+    </table></div></section>
+  <section class="card" id="ne-1995" style="display:flex;flex-direction:column;gap:10px"><h2>Né(e) en 1995, premier emploi à 25 ans</h2>
+    <p class="kv">Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 67 ans avec les règles actuelles.</p>
+    <div class="tbl"><table><thead><tr><th>Programme</th><th>Départ au taux plein</th><th>Écart</th><th>Pension nette / mois</th></tr></thead>
+    <tr><td><b>Règles actuelles</b></td><td><b>67 ans</b></td><td>—</td><td>1 330 €</td></tr><tr><td><a href="programme-rn.html"><b>RN</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 350 €</td></tr><tr><td><a href="programme-lfi.html"><b>LFI</b></a></td><td><b>67 ans</b> <span class="n">(promesse : 65 ans ; version retenue)</span></td><td>même âge</td><td>1 330 €</td></tr><tr><td><a href="programme-ps.html"><b>PS</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 330 €</td></tr><tr><td><a href="programme-renaissance.html"><b>Renaissance</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 330 €</td></tr><tr><td><a href="programme-lr.html"><b>LR</b></a></td><td><b>65 ans</b></td><td>2 ans plus tôt</td><td>1 270 €</td></tr><tr><td><a href="programme-ecologistes.html"><b>Écologistes</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 330 €</td></tr><tr><td><a href="programme-lisnard.html"><b>Lisnard (Nouvelle Énergie)</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 330 €</td></tr><tr><td><a href="programme-philippe.html"><b>Philippe (Horizons)</b></a></td><td><b>67 ans</b></td><td>même âge</td><td>1 290 €</td></tr>
+    </table></div></section>
+  <p class="kv" style="color:var(--muted)">Quand un programme est jugé non finançable, le simulateur retient la version la plus proche qui l'est et l'indique (« promesse : … ; version retenue »). Le détail des règles de chaque programme et leurs sources sont sur les fiches et sous le test retraite.</p>
+  <section style="display:flex;flex-direction:column;gap:12px"><h2>Questions fréquentes</h2><div class="faq">
+    <details><summary>À quel âge partir à la retraite si on est né en 1968 et qu&#x27;on a commencé à travailler à 20 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans selon les programmes, contre 63 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1970 et qu&#x27;on a commencé à travailler à 20 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 60 ans et 6 mois à 63 ans et 6 mois selon les programmes, contre 63 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1975 et qu&#x27;on a commencé à travailler à 22 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 66 ans et 9 mois selon les programmes, contre 65 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1980 et qu&#x27;on a commencé à travailler à 22 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 63 ans et 6 mois à 67 ans selon les programmes, contre 65 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1985 et qu&#x27;on a commencé à travailler à 23 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1990 et qu&#x27;on a commencé à travailler à 23 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 66 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+    <details><summary>À quel âge partir à la retraite si on est né en 1995 et qu&#x27;on a commencé à travailler à 25 ans ?</summary><p>Pour ce profil, le départ au taux plein va de 65 ans à 67 ans selon les programmes, contre 67 ans avec les règles actuelles. Hypothèses : salarié du privé, 2 000 € net par mois, carrière complète sans interruption.</p></details>
+  </div></section>
+  <p style="font-size:14px;color:var(--muted)">Sources : programmes et documents publiés par les partis, détaillés sur les fiches <a href="programme-rn.html">RN</a> · <a href="programme-lfi.html">LFI</a> · <a href="programme-ps.html">PS</a> · <a href="programme-renaissance.html">Renaissance</a> · <a href="programme-lr.html">LR</a> · <a href="programme-ecologistes.html">Écologistes</a> · <a href="programme-lisnard.html">Lisnard</a> · <a href="programme-philippe.html">Philippe</a> ; règles actuelles : Service-Public.fr (âge légal et durée d'assurance par génération).</p>
+  <footer><p>© 2026 WG Conseil · <a href="index.html">Ce que coûte mon vote</a> · simulation indicative et non partisane · <a href="legal.html">Mentions légales, CGV, confidentialité</a></p></footer>
+</div>
+<script src="reglages.js"></script>
+<script src="stats.js"></script>
+<script>
+var a=document.getElementById('cta-test'); a.addEventListener('click',function(){if(window.track) track('profils-clic-retraite');});
+</script>
+</body>
+</html>
