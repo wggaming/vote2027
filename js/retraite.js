@@ -146,10 +146,12 @@ async function shareImage(){
     g.fillStyle="#232c3f"; g.fillRect(x0,y+10,bw,56);
     const w=Math.abs(d)/max*(bw/2-10); g.fillStyle=col(nm.c); if(d>=0) g.fillRect(mid,y+14,w,48); else g.fillRect(mid-w,y+14,w,48);
     g.fillStyle="#9aa6bd"; g.fillRect(mid-1,y+4,3,68);
-    g.font="700 28px "+B; g.fillStyle="#ffffff"; const t=fmtAge(r.a), tw=g.measureText(t).width;
+    g.font="700 28px "+B; g.fillStyle="#ffffff"; const t=fmtAge(r.a)+(P.t===0?"*":""), tw=g.measureText(t).width;
     g.fillText(t, d<0?mid+14:Math.max(x0+10,mid-tw-14), y+48);
   });
   g.fillStyle="#9aa6bd"; g.font="500 24px "+B; g.fillText("Départ au taux plein · simulation indicative · aucune consigne de vote",80,H-150);
+  const nt=ps.filter(P=>P.t===0&&Math.abs(res[P.k].annonce.a-res[P.k].a)>.01);
+  if(nt.length) g.fillText("* Promesse : "+nt.map(P=>NOM[P.k].short+" "+fmtAge(res[P.k].annonce.a)).join(", ")+" ; version jugée finançable retenue (détail sur le site)",80,H-188);
   g.fillStyle="#ffffff"; g.font="800 44px "+D; g.fillText("Et toi ? vote.wagramconseil.fr/retraite",80,H-80);
   const blob=await new Promise(r=>c.toBlob(r,"image/png")); if(!blob){st.textContent="L'image n'a pas pu être créée.";return;}
   const file=new File([blob],"ma-retraite-selon-les-programmes-2027.png",{type:"image/png"});
