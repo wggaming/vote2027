@@ -1,5 +1,7 @@
 # Ce que coûte mon vote
 
+**Site en ligne : [vote.wagramconseil.fr](https://vote.wagramconseil.fr/)** · tous les jeux et simulateurs : [jeux.wagramconseil.fr/nos-jeux.html](https://jeux.wagramconseil.fr/nos-jeux.html) · [vote.wagramconseil.fr](https://vote.wagramconseil.fr/) · [frais.wagramconseil.fr](https://frais.wagramconseil.fr/) · [freelance.wagramconseil.fr](https://freelance.wagramconseil.fr/)
+
 Simulateur de l'impact des programmes économiques de la présidentielle 2027 sur le budget personnel. Site statique pour GitHub Pages, sans étape de construction : chaque fichier est servi tel quel.
 
 ## Où modifier quoi
