@@ -124,6 +124,43 @@ document.getElementById("share").onclick=async()=>{
   try{ if(navigator.share){await navigator.share({title:"Ma retraite selon les candidats",text,url});return;} await navigator.clipboard.writeText(text+" "+url); document.getElementById("dlstatus").textContent="Lien copié, tu peux le coller où tu veux."; }catch(e){}
 };
 
+/* Image du résultat à partager (1080 × 1350, lisible en capture d'écran : âge par programme, URL visible). Aucune donnée envoyée. */
+async function shareImage(){
+  if(!last) return;
+  const st=document.getElementById("dlstatus"), res=last.res, p=last.p, cur=res.actuel.a;
+  if(window.track) track("retraite-partage-image");
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
+  const css=getComputedStyle(document.documentElement), col=v=>(css.getPropertyValue(v)||"#888").trim();
+  const D="Archivo, Arial, sans-serif", B="Inter, Arial, sans-serif";
+  g.fillStyle="#121826"; g.fillRect(0,0,W,H);
+  ["--lfi","--ps","--ctr","--rn"].forEach((v,i)=>{g.fillStyle=col(v);g.fillRect(80+i*60,80,60,10);});
+  g.fillStyle="#9aa6bd"; g.font="600 30px "+B; g.fillText("PRÉSIDENTIELLE 2027 · MA RETRAITE",80,148);
+  g.fillStyle="#ffffff"; g.font="800 64px "+D; g.fillText("À quel âge je partirais",80,230); g.fillText("selon chaque programme",80,302);
+  g.fillStyle="#9aa6bd"; g.font="500 30px "+B;
+  g.fillText("Né"+"(e) en "+p.y+", premier emploi à "+p.s+" ans · aujourd'hui : "+fmtAge(cur),80,360);
+  const ps=RE_PARTIS.slice(), top=410, rowH=86, x0=380, bw=W-80-x0, mid=x0+bw/2;
+  const max=Math.max(12,...ps.map(P=>Math.abs(res[P.k].a-cur)*12));
+  ps.forEach((P,i)=>{ const r=res[P.k], d=(r.a-cur)*12, y=top+i*rowH, nm=NOM[P.k];
+    g.fillStyle="#ffffff"; g.font="700 32px "+D; g.fillText(nm.short,80,y+44);
+    g.fillStyle="#232c3f"; g.fillRect(x0,y+10,bw,56);
+    const w=Math.abs(d)/max*(bw/2-10); g.fillStyle=col(nm.c); if(d>=0) g.fillRect(mid,y+14,w,48); else g.fillRect(mid-w,y+14,w,48);
+    g.fillStyle="#9aa6bd"; g.fillRect(mid-1,y+4,3,68);
+    g.font="700 28px "+B; g.fillStyle="#ffffff"; const t=fmtAge(r.a)+(P.t===0?"*":""), tw=g.measureText(t).width;
+    g.fillText(t, d<0?mid+14:Math.max(x0+10,mid-tw-14), y+48);
+  });
+  g.fillStyle="#9aa6bd"; g.font="500 24px "+B; g.fillText("Départ au taux plein · simulation indicative · aucune consigne de vote",80,H-150);
+  const nt=ps.filter(P=>P.t===0&&Math.abs(res[P.k].annonce.a-res[P.k].a)>.01);
+  if(nt.length) g.fillText("* Promesse : "+nt.map(P=>NOM[P.k].short+" "+fmtAge(res[P.k].annonce.a)).join(", ")+" ; version jugée finançable retenue (détail sur le site)",80,H-188);
+  g.fillStyle="#ffffff"; g.font="800 44px "+D; g.fillText("Et toi ? vote.wagramconseil.fr/retraite",80,H-80);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")); if(!blob){st.textContent="L'image n'a pas pu être créée.";return;}
+  const file=new File([blob],"ma-retraite-selon-les-programmes-2027.png",{type:"image/png"});
+  try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text:"À quel âge je partirais à la retraite selon chaque programme 2027. Et toi ? https://vote.wagramconseil.fr/retraite.html"}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  st.textContent="Image enregistrée : tu peux la publier où tu veux.";
+}
+document.getElementById("shareimg").onclick=shareImage;
+
 /* ---------- Résultat ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const chipT=t=>t===1?'<span class="chip t1">Tenable</span>':t===.5?'<span class="chip t05">Incertain</span>':'<span class="chip t0">Non tenable</span>';
