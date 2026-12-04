@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Page de saison (décembre 2026). Neutralité stricte : aucun parti cité en exemple, aucune consigne de vote. -->
+<title>Présidentielle 2027 au repas de Noël : comparer les programmes sans se fâcher</title>
+<link rel="canonical" href="https://vote.wagramconseil.fr/presidentielle-2027-repas-de-noel.html">
+<meta name="description" content="La présidentielle s'invite au réveillon ? Un jeu simple : chacun fait le test avec sa situation (salaire, retraite, impôts) et on compare les chiffres, pas les opinions. Gratuit, neutre, 2 minutes.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ce que coûte mon vote">
+<meta property="og:title" content="Présidentielle 2027 au repas de Noël : comparer sans se fâcher">
+<meta property="og:description" content="Chacun fait le test avec sa situation, on compare les chiffres, pas les opinions. Gratuit et neutre.">
+<meta property="og:image" content="https://vote.wagramconseil.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vote.wagramconseil.fr/presidentielle-2027-repas-de-noel.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Layout : une colonne de lecture — sommaire, une fiche par parti, tableau retraite, questions. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:800}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:64ch;margin-top:12px}
+.topnav{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
+.topnav a{color:var(--muted);font-weight:600;text-decoration:none}
+.toc{font-size:15px;line-height:1.9}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.party{border-top:5px solid var(--pc);display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ms li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ms .n{flex-basis:100%;color:var(--muted);font-size:14.5px}
+.tag{font:600 11.5px var(--f-num);text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.t1{color:var(--gain)} .t0{color:var(--loss)} .t05{color:var(--warn)}
+.kv{font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--f-body);padding:13px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 12px var(--f-num);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl{overflow-x:auto}
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+@media (max-width:560px){.card{padding:18px}}
+.ms .tag{white-space:nowrap}
+@media (max-width:560px){table{font-size:14px} th,td{padding:8px 5px} th:nth-child(2),td:nth-child(2){display:none} td .tag{white-space:normal;display:inline-block}}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment parler de la présidentielle 2027 en famille sans se disputer ?", "acceptedAnswer": {"@type": "Answer", "text": "Parler de sa situation plutôt que des candidats : son salaire, sa retraite, ses impôts. Chacun fait le test avec ses propres chiffres, puis on compare les résultats, pas les opinions."}}, {"@type": "Question", "name": "Le test dit-il pour qui voter ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il calcule ce que chaque programme changerait pour votre situation (impôts, SMIC, retraite, IFI), dans le même ordre pour tous les partis, sans consigne de vote. Les autres raisons de voter vous appartiennent."}}, {"@type": "Question", "name": "Quand a lieu l'élection présidentielle 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les dates des deux tours et de l'inscription sur les listes électorales sont sur notre page calendrier, mise à jour dès que les dates officielles sont publiées."}}, {"@type": "Question", "name": "Les programmes sont-ils à jour ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque fiche affiche la date de sa dernière vérification. Les programmes évoluent jusqu'à l'élection : nous les mettons à jour à mesure."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← Ce que coûte mon vote</a><a href="programmes.html">Les programmes</a></nav>
+  <header>
+    <span class="eyebrow">Présidentielle 2027 · outil neutre, sans consigne de vote</span>
+    <h1 style="margin-top:10px">La présidentielle au repas de Noël : comparer sans se fâcher</h1>
+    <p class="lede">À quelques mois de l'élection, le sujet arrivera entre la dinde et la bûche. Plutôt que de débattre des candidats, comparez ce que chaque programme changerait pour chacun d'entre vous : les chiffres apaisent souvent mieux que les arguments.</p>
+  </header>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Le jeu du réveillon, en 4 étapes</h2>
+    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+      <li><b>Chacun sa situation.</b> L'étudiant, le jeune actif, les parents, les grands-parents retraités : chacun fait le test sur son téléphone, avec ses propres chiffres (2 minutes).</li>
+      <li><b>On compare les résultats, pas les opinions.</b> Qui gagnerait, qui perdrait, et combien par mois, programme par programme.</li>
+      <li><b>On regarde un sujet ensemble.</b> La retraite pour les parents et les grands-parents, le SMIC pour les plus jeunes.</li>
+      <li><b>On s'arrête là.</b> Le reste (valeurs, confiance, personnalités) appartient à chacun. Le test ne dit pas pour qui voter.</li>
+    </ol>
+  </section>
+  <div class="card cta"><p><b>Faire le test.</b> Impôts, SMIC, retraite, IFI : ce que chaque programme changerait pour vous. Gratuit, sans inscription.</p><a class="btn" href="simulateur.html" id="cta-test">Faire le test</a></div>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Les questions qui reviennent à table</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+      <li>« À quel âge je partirai à la retraite ? » : <a href="retraite.html" id="cta-retraite">le test retraite selon les programmes</a> et <a href="retraite-profils-2027.html">les profils types</a>.</li>
+      <li>« Et le SMIC ? » : <a href="smic-2027.html">ce que propose chaque programme pour un salarié au SMIC</a>.</li>
+      <li>« Qu'est-ce qu'ils proposent vraiment ? » : <a href="programmes.html">les programmes, parti par parti</a>, avec leur date de vérification.</li>
+      <li>« C'est quand, déjà ? » : <a href="presidentielle-2027-dates.html">les dates des deux tours et de l'inscription sur les listes</a>.</li>
+    </ul>
+  </section>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Trois règles pour que ça reste une fête</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+      <li>Parler de « je » : ma retraite, mon salaire, mes impôts, plutôt que de « eux ».</li>
+      <li>Accepter qu'un même programme fasse gagner l'un et perdre l'autre : c'est normal, les situations sont différentes.</li>
+      <li>Garder une porte de sortie : « on refera le test après les fêtes ». Et passer au dessert.</li>
+    </ul>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px"><h2>Questions fréquentes</h2><div class="faq">
+    <details><summary>Comment parler de la présidentielle 2027 en famille sans se disputer ?</summary><p>Parler de sa situation plutôt que des candidats : son salaire, sa retraite, ses impôts. Chacun fait le test avec ses propres chiffres, puis on compare les résultats, pas les opinions.</p></details>
+    <details><summary>Le test dit-il pour qui voter ?</summary><p>Non. Il calcule ce que chaque programme changerait pour votre situation (impôts, SMIC, retraite, IFI), dans le même ordre pour tous les partis, sans consigne de vote. Les autres raisons de voter vous appartiennent.</p></details>
+    <details><summary>Quand a lieu l&#x27;élection présidentielle 2027 ?</summary><p>Les dates des deux tours et de l&#x27;inscription sur les listes électorales sont sur notre page calendrier, mise à jour dès que les dates officielles sont publiées.</p></details>
+    <details><summary>Les programmes sont-ils à jour ?</summary><p>Chaque fiche affiche la date de sa dernière vérification. Les programmes évoluent jusqu&#x27;à l&#x27;élection : nous les mettons à jour à mesure.</p></details>
+  </div></section>
+  <footer><p>© 2026 WG Conseil · <a href="index.html">Ce que coûte mon vote</a> · simulation indicative et non partisane · <a href="legal.html">Mentions légales, CGV, confidentialité</a></p></footer>
+</div>
+<script src="reglages.js"></script>
+<script src="stats.js"></script>
+<script>
+document.getElementById('cta-test').addEventListener('click',function(){if(window.track) track('noel-clic-test');});
+document.getElementById('cta-retraite').addEventListener('click',function(){if(window.track) track('noel-clic-retraite');});
+</script>
+</body>
+</html>
