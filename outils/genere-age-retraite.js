@@ -43,8 +43,8 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ce que coûte mon vote', item: 'https://vote.wagramconseil.fr/' }, { '@type': 'ListItem', position: 2, name: 'Ma retraite selon les candidats', item: 'https://vote.wagramconseil.fr/retraite.html' }, { '@type': 'ListItem', position: 3, name: 'Âge de départ selon l\'année de naissance', item: 'https://vote.wagramconseil.fr/age-retraite-annee-de-naissance.html' }] }
 ];
-const titre = 'Âge de départ à la retraite selon l\'année de naissance (1966 à 2000) : règles actuelles et programmes 2027';
-const desc = 'Né en 1966, 1970, 1975, 1980 ou 1990 ? L\'âge légal et les trimestres pour le taux plein selon les règles en vigueur (Service-Public.fr) et selon chacun des 8 programmes 2027. Neutre, sans consigne de vote.';
+const titre = 'Âge de départ à la retraite selon l’année de naissance';
+const desc = 'Né entre 1966 et 2000 ? Âge légal et trimestres pour le taux plein, selon les règles en vigueur et les 8 programmes 2027. Neutre.';
 const html = `<!doctype html>
 <html lang="fr">
 <head>
